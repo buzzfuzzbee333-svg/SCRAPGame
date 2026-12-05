@@ -1,22 +1,29 @@
-# SCRAPGame
+# SweepRiot
 
-This repository is being used as the code home for **Last Scrap**.
+SweepRiot is a mobile-first organizer for tracking sweepstakes-platform bonus availability, reset information, personal claim history, and optional balance snapshots.
 
-## Project docs
-- [Last Scrap Master Spec](docs/LAST_SCRAP_MASTER_SPEC.md)
-- [Last Scrap Architecture](docs/LAST_SCRAP_ARCHITECTURE.md)
+It is an organization tool, not an automated claiming service. Users visit each official platform and complete claims themselves.
 
-## Current direction
-Last Scrap is a compact zombie survival + scrap-risk game built around:
-- defending a central rig
-- surviving short enemy waves
-- earning unsecured scrap during a run
-- choosing to cash out or continue
-- permanent upgrades between runs
+## Phase 1 foundation
 
-## Locked version-1 rules
-- Contact/proximity zombie attacks only
-- No ranged/spit attacks yet
-- Rig overrun causes partial unsecured scrap loss
-- Player death causes total unsecured scrap loss
-- The game should be built as a clean vertical slice before expanding scope
+- Email/password signup and sign-in through Supabase Auth
+- Private user platform lineup and manual claim records
+- Shared approved platform directory
+- Community platform submissions with administrator review
+- Optional private balance snapshot storage in the database
+- Schedule metadata that distinguishes verified, estimated, and unverified information
+- Mobile-first PWA-ready Vite/React application
+
+## Stack
+
+- React + TypeScript + Vite
+- Supabase Auth + PostgreSQL + Row Level Security
+- Cloudflare Pages-compatible static build
+
+## Start
+
+See [docs/SETUP.md](docs/SETUP.md) before configuring the existing Supabase project. Never put a Supabase service-role key in the frontend.
+
+## Scope guardrails
+
+SweepRiot does not log into third-party accounts, automate claims, store third-party credentials, bypass platform controls, or promise earnings. All claim actions are manual.
